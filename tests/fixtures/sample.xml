@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+	<service>valioop</service>
+	<version>1.0.0</version>
+	<enabled>true</enabled>
+	<replicas>3</replicas>
+	<owner>
+		<name>Ada</name>
+		<email>ada@valioop.dev</email>
+	</owner>
+</config>

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "valioop-typeshift"
+version = "1.0.0"
+description = "Pipe-friendly universal data format converter: JSON <-> YAML <-> TOML <-> CSV <-> XML."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "valioop-core>=1.0.0,<2.0.0",
+    "click>=8.1",
+    "PyYAML>=6.0",
+    "tomli-w>=1.0",
+    "xmltodict>=0.13",
+    "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+typeshift = "valioop.typeshift.cli:main"
+
+# NOTE: points at the get_adapter factory rather than the class directly.
+# valioop-core's registry uses a runtime_checkable Protocol whose isinstance()
+# check passes for the *class object* (it has a 'run' attribute), so a class
+# entry point would be stored un-instantiated and called as run(config) with the
+# config bound to 'self'. A factory function loads cleanly and is instantiated.
+[project.entry-points."valioop.tools"]
+typeshift = "valioop.typeshift.adapter:get_adapter"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/valioop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

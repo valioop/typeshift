@@ -1,0 +1,10 @@
+service: valioop
+version: 1.0.0
+enabled: true
+replicas: 3
+tags:
+  - phase-two
+  - converter
+owner:
+  name: Ada
+  email: ada@valioop.dev
